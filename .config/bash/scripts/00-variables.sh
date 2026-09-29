@@ -15,12 +15,10 @@ export _BASH_HOME="$XDG_CONFIG_HOME/bash"
 export HISTFILE="$_BASH_HOME/history"
 export INPUTRC="$_BASH_HOME/inputrc"
 export HISTCONTROL=ignoreboth:erasedups
-export HISTIGNORE="ls:cd:[bf]g:exit:pwd:clear:history"
+export HISTIGNORE="ls:cd:[bf]g:exit:pwd:clear:history:jobs"
 export HISTTIMEFORMAT="[%F %T] "
 export HISTSIZE=10000
 export HISTFILESIZE=10000
-
-export PS1='\[\033[01;32m\]\h\[\033[00m\] > '
 
 export PATH="/usr/local/bin:/usr/bin:/bin:$HOME/.local/bin"
 

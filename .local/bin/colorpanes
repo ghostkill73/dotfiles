@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/usr/bin/env bash
 
 read -rd '' panels <<'EOF'
 \e[38;5;01m█████\e[m\e[38;5;02m█████\e[m\e[38;5;03m█████\e[m\e[38;5;04m█████\e[m\e[38;5;05m█████\e[m\e[38;5;06m█████\e[m\e[38;5;07m█████\e[m

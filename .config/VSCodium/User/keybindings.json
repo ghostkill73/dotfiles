@@ -1,0 +1,15 @@
+[
+  { "key": "ctrl+q", "command": "" },
+  { "key": "f1", "command": "" },
+  { "key": "f2", "command": "" },
+  { "key": "f3", "command": "" },
+  { "key": "f4", "command": "" },
+  { "key": "f5", "command": "" },
+  { "key": "f6", "command": "" },
+  { "key": "f7", "command": "" },
+  { "key": "f8", "command": "" },
+  { "key": "f9", "command": "" },
+  { "key": "f10", "command": "" },
+  { "key": "f11", "command": "" },
+  { "key": "f12", "command": "" }
+]

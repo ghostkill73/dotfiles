@@ -1,20 +1,13 @@
-############################################################
-# Bash shopts
-############################################################
-
-shopt_list=(
-	cdspell
-	histappend
-	checkwinsize
-	autocd
-	cdable_vars
-	checkhash
-	dirspell
-	globstar
+shopt -s \
+	autocd \
+	cdable_vars \
+	cdspell \
+	checkhash \
+	checkjobs \
+	checkwinsize \
+	dirspell \
+	extglob \
+	globstar \
+	histappend \
+	histverify \
 	no_empty_cmd_completion
-)
-
-for opt in "${shopt_list[@]}"; do
-	shopt -s "$opt"
-done
-unset opt shopt_list
