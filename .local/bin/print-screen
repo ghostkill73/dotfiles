@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 
-DATE=$(date +'%d-%m-%y_%H-%M-%S-%s')
-scrot -s -o "$HOME/screenshots/$DATE.png"
+FILE="$HOME/documents/media/screenshots/$(date +'%d-%m-%y_%H-%M-%S-%s').png"
+
+scrot -s -o "$FILE" && \
+	xclip -selection clipboard -t image/png -i "$FILE"

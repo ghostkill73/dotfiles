@@ -1,5 +1,4 @@
 {
-    "breadcrumbs.enabled": false,
     "window.menuBarVisibility": "compact",
     "window.commandCenter": false,
     "explorer.compactFolders": true,
@@ -22,10 +21,30 @@
     "editor.padding.top": 8,
     "editor.padding.bottom": 8,
     "editor.hover.delay": 700,
-    "editor.hover.sticky": false,
     "editor.glyphMargin": false,
     "extensions.ignoreRecommendations": true,
     "terminal.integrated.initialHint": false,
     "terminal.integrated.showLinkHover": false,
     "terminal.integrated.cursorBlinking": false,
+    "terminal.integrated.stickyScroll.enabled": false,
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "workbench.settings.applyToAllProfiles": [],
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[css]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "redhat.telemetry.enabled": false
 }

@@ -3,6 +3,7 @@
 ############################################################
 
 PS1='\w > '
+PROMPT_DIRTRIM=4
 
 # XDG
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -15,7 +16,7 @@ export _BASH_HOME="$XDG_CONFIG_HOME/bash"
 export HISTFILE="$_BASH_HOME/history"
 export INPUTRC="$_BASH_HOME/inputrc"
 export HISTCONTROL=ignoreboth:erasedups
-export HISTIGNORE="ls:cd:[bf]g:exit:pwd:clear:history:jobs"
+export HISTIGNORE="l[ls]:cd:[bf]g:exit:pwd:clear:history:[h]top"
 export HISTTIMEFORMAT="[%F %T] "
 export HISTSIZE=10000
 export HISTFILESIZE=10000
@@ -36,3 +37,4 @@ export LESS_TERMCAP_se=$'\E[0m'
 export LESS_TERMCAP_us=$'\E[1;32m'
 export LESS_TERMCAP_ue=$'\E[0m'
 eval "$(lesspipe)" 2>&-
+

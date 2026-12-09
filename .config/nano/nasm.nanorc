@@ -1,0 +1,18 @@
+syntax nasm "\.(asm|inc)$"
+comment ";"
+
+color green "\<(section|segment|global|extern|bits|default|align|equ)\>"
+color brightyellow "\<(db|dw|dd|dq|dt|resb|resw|resd|resq)\>"
+
+icolor brightcyan "\<r([0-9]|1[0-5])[dwb]?\>"
+icolor brightcyan "\<((r|e)?(ax|bx|cx|dx|si|di|bp|sp))\>"
+icolor brightcyan "\<(al|cl|dl|bl|spl|bpl|sil|dil)\>"
+icolor brightcyan "\<(ah|ch|dh|bh)\>"
+icolor brightcyan "\<([xyz]mm[0-9]+)\>"
+icolor green "\<(byte|(d|q|t|o|y|z)?word)\>"
+
+color brightred "^[[:blank:]]*[.0-9A-Za-z_]+:"
+color magenta "\<(0x[0-9a-fA-F]+|[0-9]+)\>"
+color brightyellow "\"[^\"]*\"|'[^']*'"
+color brightblue ";.*"
+color ,green "[[:space:]]+$"

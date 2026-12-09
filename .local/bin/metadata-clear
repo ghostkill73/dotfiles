@@ -1,81 +1,76 @@
 #!/usr/bin/env bash
+#set -euo pipefail
+set -o pipefail
 
-[[ -z "$(type -P exiftool)" ]] && {
+command -v exiftool &>/dev/null || {
 	printf '%s\n' "exiftool not installed."
 	exit 1
 }
 
-msg() { printf '%s\n' "$*" >&2; }
-
-usage()
-{
-	msg "$0 *.{png,...}"
-
-	exit 1
+msg() {
+	printf '%s\n' "$@" >&2
 }
 
-max_threads()
-{
-	while [[ "$(jobs -l -r -p | wc -l)" > 3 ]]; do
-		sleep 1
-	done
+usage() {
+	msg "$0 *.png *.mp4 ..."
+	exit 1
 }
 
 main()
 {
-	local files
+	local status=0
+
+	msg "$@"
+
 	local confirmation
-	local random extension new
-	local i
-
-	declare -a files=($@)
-
-	for i in ${files[@]}
-	{
-		[[ -e "$i" ]] || continue
-
-		msg "$i"
-	}
-	unset i
-
 	read -rep "Continue? (y/N): " confirmation
-	[[ "${confirmation,,}" = "y" ]] ||
-	{
-		msg "exiting..."
-		exit 1
-	}
+	case "${confirmation,,}" in
+		y) ;;
+		*)
+			msg "Operation cancelled."
+			exit 1
+	esac
 
-	for i in ${files[@]}
-	{
-		(
-		[[ -e "$i" ]] || continue
+	local file newfile
+	for file in "$@"; do
+		[[ -f "$file" ]] || {
+			status=1
+			msg "[!] Invalid file: $file"
+			continue
+		}
+		msg "[#] Removing metadata from: $file"
 
-		random="$(head -c 1000 /dev/urandom | sha256sum)"
-		#random="${random%% *}"
-		random="${random:0:40}"
-		extension="${i##*.}"
-		new="${random}.${extension}"
+		newfile="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n').${file##*.}" || {
+			status=1
+			msg "[!] od: failed to generate filename"
+			continue
+		}
 
-		msg ""
-		msg "Removing metadata from: $i"
-		msg "$i renamed to $new"
-		msg ""
+		cp -v -- "$file" "$newfile" || {
+			status=1
+			msg "[!] cp: error occurred: $file -> $newfile"
+			rm -vf -- "$newfile" || status=1
+			continue
+		}
 
-		mv "$i" "$new"
-		chmod -x "$new"
+		if
+			exiftool \
+				-all= \
+				-overwrite_original \
+				"$newfile" 1>/dev/null
+		then
+			msg "[@] $file -> $newfile"
+			rm -vf -- "$file" || status=1
+		else
+			status=1
+			msg "[!] exiftool: error occurred in: $file"
+			rm -vf -- "$newfile"
+		fi
+	done
 
-		exiftool \
-			-all= \
-			-overwrite_original \
-			"$new" 1>/dev/null 0>&1
-		) &
-		max_threads
-	}
-	unset i
+	return "$status"
 }
 
 (( $# == 0 )) && usage
 
-main $@
-
-wait
+main "$@"

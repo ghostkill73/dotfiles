@@ -5,6 +5,7 @@
 
 include "/usr/share/nano/*.nanorc"
 include "/usr/share/nano/extra/*.nanorc"
+include "/home/user/.config/nano/*.nanorc"
 
 # ########################################
 # Options
