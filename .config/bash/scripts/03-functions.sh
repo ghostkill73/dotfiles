@@ -7,7 +7,7 @@ if ls --color -d . >/dev/null 2>&1; then
 	eval "$(dircolors)" 2>&-
 
 	function ls() {
-		command ls "LS_OPTIONS" "$@"
+		command ls $LS_OPTIONS "$@"
 	}
 	alias ll='ls -l'
 	alias l='ls -og'
